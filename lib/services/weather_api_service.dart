@@ -2,8 +2,17 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 import '../models/fishing_weather.dart';
 
 class WeatherApiService {
-  static String get _kmaKey => dotenv.env['DATA_GO_KR_KMA_KEY']?.trim() ?? '';
-  static String get _khoaKey => dotenv.env['DATA_GO_KR_KHOA_KEY']?.trim() ?? '';
+  static String _safeEnv(String key) {
+    try {
+      if (!dotenv.isInitialized) return '';
+      return dotenv.env[key]?.trim() ?? '';
+    } catch (_) {
+      return '';
+    }
+  }
+
+  static String get _kmaKey => _safeEnv('DATA_GO_KR_KMA_KEY');
+  static String get _khoaKey => _safeEnv('DATA_GO_KR_KHOA_KEY');
 
   static bool get hasApiKeys => _kmaKey.isNotEmpty;
 
